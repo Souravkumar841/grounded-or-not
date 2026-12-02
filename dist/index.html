@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded or Not · Policy Checker</title>
+<style>
+:root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #202841; background: #f1f4fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1080px, calc(100% - 36px)); margin: 52px auto; }
+header { padding: 28px clamp(20px, 4vw, 42px); border-radius: 20px; background: #182246; color: #fff; }
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.6rem); letter-spacing: -.06em; line-height: 1.1; }
+header p { margin: 12px 0 0; color: #dce6ff; }
+form, #results { margin-top: 18px; padding: clamp(16px, 3vw, 28px); border: 1px solid #d9e0ef; border-radius: 16px; background: #fff; }
+.inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+label { display: block; font-weight: 700; }
+textarea { display: block; width: 100%; min-height: 155px; margin-top: 6px; resize: vertical; padding: 12px; font: inherit; border: 1px solid #a9b6cf; border-radius: 8px; color: inherit; }
+button { font: inherit; font-weight: 650; border: 1px solid #a9b6cf; border-radius: 8px; background: #fff; color: inherit; padding: 7px 14px; cursor: pointer; }
+button[aria-pressed="true"] { color: #263884; border-color: #7686c4; background: #eef1ff; }
+button[type="submit"] { margin-top: 16px; background: #3548a5; border-color: #3548a5; color: #fff; }
+fieldset { border: 0; margin: 0 0 16px; padding: 0; }
+legend { padding: 0; margin-bottom: 6px; font-weight: 700; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; }
+h2 { margin: 0 0 8px; font-size: 1.4rem; }
+ol { margin: 8px 0 0; padding-left: 28px; }
+li { padding: 10px 0 10px 4px; overflow-wrap: anywhere; }
+li + li { border-top: 1px solid #d9e0ef; }
+li p { margin: 4px 0 0; color: #47536b; }
+.supported { color: #116247; }
+.unsupported { color: #a03337; }
+details { margin-top: 16px; }
+summary { cursor: pointer; }
+@media (max-width: 620px) { main { margin: 20px auto; } .inputs { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header>
+    <h1>Grounded or Not</h1>
+    <p>Check an AI support answer against a reference policy.</p>
+  </header>
+  <form>
+    <fieldset>
+      <legend>Load an example</legend>
+      <div class="examples"></div>
+    </fieldset>
+    <div class="inputs">
+      <label>Reference policy<textarea id="reference" required></textarea></label>
+      <label>AI answer<textarea id="answer" required></textarea></label>
+    </div>
+    <button type="submit">Check claims</button>
+  </form>
+  <section id="results" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">Claim verdicts</h2>
+    <div id="verdicts"></div>
+  </section>
+  <details>
+    <summary>How matching works</summary>
+    <p>The checker compares whole sentences after normalizing case, spacing, and some punctuation. A supported claim includes the matching policy sentence. Paraphrases and claims that need several policy sentences can come back as unsupported. A next step would be to add paraphrase matching and test it against changes to quantities, conditions, and negation.</p>
+  </details>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
